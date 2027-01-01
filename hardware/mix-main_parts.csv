@@ -1,0 +1,32 @@
+Reference,Value,Footprint,Side
+C101,47p,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,parts side
+C102,47p,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,parts side
+C103,1u,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,parts side
+C104,1u,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,parts side
+C105,10u,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,parts side
+C106,10u,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,parts side
+C107,100n,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,parts side
+C108,100n,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,parts side
+D101,1N4007W,D_SOD-123,parts side
+D102,1N4007W,D_SOD-123,parts side
+D103,BAV99,SOT-23_Handsoldering,jack side
+D104,BAV99,SOT-23_Handsoldering,jack side
+J101,BUS,PinHeader_2x03_P2.54mm_BoardEdge,jack side
+J102,OUT L,Jack_3.5mm_PJ-316M,jack side
+J103,OUT R,Jack_3.5mm_PJ-316M,jack side
+J104,POWER,PinHeader_2x05_P2.54mm_BoardEdge,jack side
+R101,100k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+R102,100k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+R103,100k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+R104,100k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+R105,100k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+R106,100k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+R107,1k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+R108,1k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+R109,10k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+R110,10k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+R111,680,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+R112,680,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+RV101,100k log dual,Potentiometer_Alps_RK097_Dual_Horizontal,jack side
+U101,TL072,SOIC-8_3.9x4.9mm_P1.27mm,parts side
+U102,TL072,SOIC-8_3.9x4.9mm_P1.27mm,parts side

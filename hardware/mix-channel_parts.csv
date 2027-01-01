@@ -1,0 +1,15 @@
+Reference,Value,Footprint,Side
+C1,100n,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,parts side
+C2,100n,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,parts side
+C3,1u,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,parts side
+C4,1u,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,parts side
+J1,IN L,Jack_3.5mm_PJ-316M,jack side
+J2,IN R,Jack_3.5mm_PJ-316M,jack side
+J3,BUS,PinHeader_2x03_P2.54mm_BoardEdge,jack side
+R1,6k8,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+R2,6k8,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+R3,39k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+R4,39k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,parts side
+RV1,100k log dual,Potentiometer_Alps_RK097_Dual_Horizontal,jack side
+RV2,10k lin dual,Potentiometer_Alps_RK097_Dual_Horizontal,jack side
+U1,TL072,SOIC-8_3.9x4.9mm_P1.27mm,parts side
