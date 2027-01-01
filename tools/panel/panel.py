@@ -12,23 +12,23 @@ def text(f,s,cx,y,size):
         g=gs[cm[ord(c)]];g.draw(TransformPen(p,(k,0,0,-k,x,y)));x+=g.width*k
     return f'<path d="{p.getCommands()}"/>'
 N=4;P=17.78;H=128.5;W=91.1;PH,JH,TH=6.5,4.8,1.6
-AX=[10.04+i*P for i in range(N)]+[82.8];BC=[a-PH-TH/2 for a in AX];JX=[b+TH/2+JH for b in BC]
+AX=[10.04+i*P for i in range(N)]+[81.5];BC=[a-PH-TH/2 for a in AX];JX=[b+TH/2+JH for b in BC]
 VOL,PAN,JL,JR=22,50,98.5,111.5;B0,B1,D=16.5,116.5,14.3
 circ=lambda x,y,r:f'<circle cx="{x:.3f}" cy="{y}" r="{r}"/>'
-def ticks(C,y,n):
+def ticks(C,y,n,r=6):
     o=''
     for i in range(n):
-        a=math.radians(-150+300*i/(n-1));s,c=math.sin(a),math.cos(a);o+=f'M{C+6.4*s:.3f} {y-6.4*c:.3f}L{C+6.9*s:.3f} {y-6.9*c:.3f}'
+        a=math.radians(-150+300*i/(n-1));s,c=math.sin(a),math.cos(a);o+=f'M{C+(r+.4)*s:.3f} {y-(r+.4)*c:.3f}L{C+(r+.9)*s:.3f} {y-(r+.9)*c:.3f}'
     return f'<path d="{o}" fill="none" stroke="#000" stroke-width="0.35" stroke-linecap="round"/>'
 cut=f'<rect width="{W}" height="{H}"/>'+''.join(circ(x,y,1.6) for x in(7.5,83.7) for y in(3,125.5))
-eng=text(F,'Mix',W/2,11.6,10)+f'<path d="M72.3 15V118" fill="none" stroke="#000" stroke-width="0.35" stroke-linecap="round"/>';kn=''
+eng=text(F,'Mix',W/2,11.6,10)+f'<path d="M71.6 15V118" fill="none" stroke="#000" stroke-width="0.35" stroke-linecap="round"/>';kn=''
 for i,(a,j) in enumerate(zip(AX,JX)):
-    m=i==N;K=(36,) if m else (VOL,PAN)
+    m=i==N;k=7.5 if m else 6;K=(36,) if m else (VOL,PAN)
     for y in K:
-        cut+=circ(a,y,3.5);eng+=ticks(a,y,3 if y==PAN else 7)
-        kn+=f'<circle cx="{a}" cy="{y}" r="6" fill="#b98a55" stroke="#6d4a24" stroke-width=".3"/><path d="M{a} {y-5.2}V{y-2}" stroke="#3a2410" stroke-width=".7"/>'
+        cut+=circ(a,y,3.5);eng+=ticks(a,y,3 if y==PAN else 7,k)
+        kn+=f'<circle cx="{a}" cy="{y}" r="{k}" fill="#b98a55" stroke="#6d4a24" stroke-width=".3"/><path d="M{a} {y-5.2}V{y-2}" stroke="#3a2410" stroke-width=".7"/>'
     cut+=circ(j,JL,3.1)+circ(j,JR,3.1)
-    L=[('main',a,36+10.8,2.7),('out L',j,JL-5.3,2.5),('out R',j,JR-5.3,2.5)] if m else [('vol',a,VOL+10.8,2.7),('L',a-5.8,PAN+9.2,2.7),('R',a+5.8,PAN+9.2,2.7),('pan',a,PAN+10.4,2.7),('L / mono',j,JL-5.3,2.5),('R',j,JR-5.3,2.5)]
+    L=[('main',a,36+12.1,2.7),('out L',j,JL-5.3,2.5),('out R',j,JR-5.3,2.5)] if m else [('vol',a,VOL+10.8,2.7),('L',a-5.8,PAN+9.2,2.7),('R',a+5.8,PAN+9.2,2.7),('pan',a,PAN+10.4,2.7),('L / mono',j,JL-5.3,2.5),('R',j,JR-5.3,2.5)]
     for s,x,y,z in L:eng+=text(I,s,x,y,z)
     for y in(JL,JR):kn+=f'<circle cx="{j}" cy="{y}" r="4" fill="#bbb" stroke="#555" stroke-width=".3"/><circle cx="{j}" cy="{y}" r="1.8" fill="#222"/>'
 open('../../hardware/mix-panel-laser.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W+2}mm" height="{H+2}mm" viewBox="-1 -1 {W+2} {H+2}"><title>Mix 4 channel panel 18HP, 1:1 mm</title><g id="engrave" fill="#000">{eng}</g><g id="cut" fill="none" stroke="#f00" stroke-width="0.1">{cut}</g></svg>')
@@ -41,7 +41,7 @@ def sidev(m):
     E=7.3;nt=([(57,9.5)] if m else [])+[(80,7)]
     p=f'M.3 {B0}H{D}'+''.join(f'V{y-h}H{E}V{y+h}H{D}' for y,h in nt)+f'V{B1}H.3Z'
     s=R(-2,0,2,H,'#ead2a8')+f'<path d="{p}" fill="#2b7d4d" {S}/>'
-    for y in (36,) if m else (VOL,PAN):s+=R(0,y-4.75,9.55,9.5,'#1f9a6a')+R(-7,y-3.5,7,7,'#aaa')+R(-18,y-6,15,12,'#b98a55')+''.join(pad(x,y+k) for x in(5,7.5) for k in(-2.5,0,2.5))
+    for y in (36,) if m else (VOL,PAN):s+=R(0,y-4.75,9.55,9.5,'#1f9a6a')+R(-7,y-3.5,7,7,'#aaa')+R(-18,y-(7.5 if m else 6),15,15 if m else 12,'#b98a55')+''.join(pad(x,y+k) for x in(5,7.5) for k in(-2.5,0,2.5))
     for y in(JL,JR):s+=R(0,y-3.5,13,7,'#25272b')+R(-4,y-3,4,6,'#aaa')
     def hd(hy,n):
         Q=[2.54*(k-(n-1)/2) for k in range(n)]

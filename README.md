@@ -19,16 +19,21 @@ output. Every channel is its own small PCB. One 6-wire ribbon connects them all 
 | | |
 |---|---|
 | Panel | 18HP, 91.1 x 128.5 mm, 2 mm wood, 7 mm pot holes, 6.2 mm jack holes |
+| Knobs | 12 mm for volume and pan, 15 mm for main |
 | PCBs | 4 x channel and 1 x main, each 100 x 14 mm, 1.6 mm thick, 2 layers, upright behind the panel |
 | Power | +12 V and -12 V, one 2x5 header on the main board |
-| Depth | about 18 mm behind the panel with the ribbon plugged in |
+| Depth | about 19 mm behind the panel with the ribbon plugged in, 24 mm at the loops of the ribbon |
 
 - `hardware/mix-channel_interactive_bom.html` and `hardware/mix-main_interactive_bom.html`: download and open them to see
   where every part goes and tick them off.
 - `hardware/gerbers/`: Gerber and drill files. `hardware/kicad/` has the boards themselves (KiCad 7).
 - `hardware/mix-panel-laser.svg`: the front panel (red = cut, black = engrave).
+- `hardware/3d.json`: the module in 3D, with the assembly step by step. Download it and open it in the
+  [ModuleViewer](https://not-a-robot-lab.github.io/ModuleViewer/), which is shared by all the modules.
 - `hardware/mix-schematic.svg`: the schematic of both boards. The parts are in `hardware/mix-channel_parts.csv` and
   `hardware/mix-main_parts.csv`.
+
+![The module in 3D, from the front and the back](images/3d.png)
 
 ### Check before ordering
 
@@ -107,6 +112,8 @@ Everything needs Python, and KiCad 7 for the boards.
 - `tools/router/`: a small autorouter for narrow boards. Compile it in `tools/router/` with `g++ -O3 -std=c++17 -o route route.cpp`.
 - `tools/sweep.py` tries many orientations of the parts with that router and keeps the shortest result.
 - `tools/bom/` makes the interactive BOMs.
+- `tools/3d/ribbon.py` draws the ribbon and writes `module.json`. Run it first, then make `hardware/3d.json` from that file with
+  the script in the [ModuleViewer](https://github.com/not-a-robot-lab/ModuleViewer) repo.
 
 ## Credits
 
@@ -114,7 +121,8 @@ Everything needs Python, and KiCad 7 for the boards.
   `tools/pcb/font/`. Other letters: [Inter](https://github.com/rsms/inter), SIL Open Font License; its license is in
   `tools/panel/font/`.
 - PCB footprints, except the jack and the edge headers: [KiCad libraries](https://www.kicad.org/libraries/license/),
-  CC-BY-SA 4.0 with the KiCad exception.
+  CC-BY-SA 4.0 with the KiCad exception. The SMD parts in the 3D model come from there too.
+- 3D models of the jack, pot and headers: from ModuleViewer (MIT).
 
 ## License
 

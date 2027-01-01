@@ -1,0 +1,33 @@
+{
+  "name": "Mix",
+  "about": "18HP stereo mixer",
+  "panel": "../../hardware/mix-panel-laser.svg",
+  "pixels_per_mm": 18,
+  "knobs": {"RV101": 15},
+  "boards": [
+    {"name": "Channel 1", "board": "../../hardware/kicad/mix-channel_pcb.kicad_pcb", "place": {"turn": [[0, 0, 1], [0, 1, 0], [-1, 0, 0]], "shift": [3.54, -16.5, -0.3]}},
+    {"name": "Channel 2", "board": "../../hardware/kicad/mix-channel_pcb.kicad_pcb", "place": {"turn": [[0, 0, 1], [0, 1, 0], [-1, 0, 0]], "shift": [21.32, -16.5, -0.3]}},
+    {"name": "Channel 3", "board": "../../hardware/kicad/mix-channel_pcb.kicad_pcb", "place": {"turn": [[0, 0, 1], [0, 1, 0], [-1, 0, 0]], "shift": [39.1, -16.5, -0.3]}},
+    {"name": "Channel 4", "board": "../../hardware/kicad/mix-channel_pcb.kicad_pcb", "place": {"turn": [[0, 0, 1], [0, 1, 0], [-1, 0, 0]], "shift": [56.88, -16.5, -0.3]}},
+    {"name": "Main", "board": "../../hardware/kicad/mix-main_pcb.kicad_pcb", "place": {"turn": [[0, 0, 1], [0, 1, 0], [-1, 0, 0]], "shift": [75.0, -16.5, -0.3]}}
+  ],
+  "extra": [
+    {"part": "plug.json", "name": "Ribbon plug, channel 1", "at": [2.74, -80, -9.84]},
+    {"part": "plug.json", "name": "Ribbon plug, channel 2", "at": [20.52, -80, -9.84]},
+    {"part": "plug.json", "name": "Ribbon plug, channel 3", "at": [38.3, -80, -9.84]},
+    {"part": "plug.json", "name": "Ribbon plug, channel 4", "at": [56.08, -80, -9.84]},
+    {"part": "plug.json", "name": "Ribbon plug, main", "at": [74.2, -80, -9.84]},
+    {"part": "cable.json", "name": "Ribbon, 6 wires", "at": [2.74, -80, -16.49]},
+    {"part": "cable.json", "name": "Ribbon, 6 wires", "at": [20.52, -80, -16.49]},
+    {"part": "cable.json", "name": "Ribbon, 6 wires", "at": [38.3, -80, -16.49]},
+    {"part": "cable_main.json", "name": "Ribbon, 6 wires", "at": [56.08, -80, -16.49]}
+  ],
+  "views": [
+    {"name": "Front", "from": [0.55, 0.3, 1], "zoom": 1.14},
+    {"name": "Back, jack side", "from": [0.6, 0.35, -1], "zoom": 1.14},
+    {"name": "Back, parts side", "from": [-0.6, 0.35, -1], "zoom": 1.14},
+    {"name": "Straight", "from": [0, 0, 1]},
+    {"name": "Above", "from": [0.001, 1, 0.02], "zoom": 0.62, "at": [45.5, -10, -8]},
+    {"name": "Ribbon", "from": [-0.45, 0.5, -1], "zoom": 0.5, "at": [45.5, -76, -12]}
+  ]
+}
