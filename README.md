@@ -3,6 +3,8 @@
 An 18HP Eurorack stereo mixer: four channels with volume and pan, and a main section with one volume for the stereo
 output. Every channel is its own small PCB. One 6-wire ribbon connects them all to the main board.
 
+**[See it in 3D](https://not-a-robot-lab.github.io/ModuleViewer/?module=StereoMixer)**: turn it around, tap the parts and play the assembly.
+
 ![The panel, and both boards from the side](images/panel.png)
 
 - **Channel**: two inputs, volume and pan. With a cable in L / mono only, the channel is mono and pan moves it between left
@@ -28,12 +30,12 @@ output. Every channel is its own small PCB. One 6-wire ribbon connects them all 
   where every part goes and tick them off.
 - `hardware/gerbers/`: Gerber and drill files. `hardware/kicad/` has the boards themselves (KiCad 7).
 - `hardware/mix-panel-laser.svg`: the front panel (red = cut, black = engrave).
-- `hardware/3d.json`: the module in 3D, with the assembly step by step. Download it and open it in the
-  [ModuleViewer](https://not-a-robot-lab.github.io/ModuleViewer/), which is shared by all the modules.
+- `hardware/3d.json`: the module in 3D, with the assembly step by step. [Open it in the ModuleViewer](https://not-a-robot-lab.github.io/ModuleViewer/?module=StereoMixer), which is
+  shared by all the modules.
 - `hardware/mix-schematic.svg`: the schematic of both boards. The parts are in `hardware/mix-channel_parts.csv` and
   `hardware/mix-main_parts.csv`.
 
-![The module in 3D, from the front and the back](images/3d.png)
+[![The module in 3D, from the front and the back](images/3d.png)](https://not-a-robot-lab.github.io/ModuleViewer/?module=StereoMixer)
 
 ### Check before ordering
 
